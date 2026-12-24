@@ -1,0 +1,5 @@
+const URL_='https://rslfsepecweatmdajkzl.supabase.co',KEY='sb_publishable_URKQZIAJh-T95i9jSLyQUA_V0P62PvY',$=id=>document.getElementById(id);
+const call=async(path,body,token)=>{const r=await fetch(URL_+path,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(body)});if(!r.ok)throw r.status;const t=await r.text();return t?JSON.parse(t):null};
+$('f').addEventListener('submit',async ev=>{ev.preventDefault();const b=ev.target.querySelector('button');b.disabled=true;$('esito').textContent='…';
+ try{const s=await call('/auth/v1/token?grant_type=password',{email:$('e').value.trim().toLowerCase(),password:$('p').value});await call('/rest/v1/rpc/delete_account',{},s.access_token);ev.target.remove();$('esito').textContent='Account e dati online eliminati. / Account and online data deleted.'}
+ catch(e){$('esito').textContent=e===400?'Email o password non corretti. / Wrong email or password.':'Non riuscito: riprova o scrivici. / Failed: try again or contact us.';b.disabled=false}});
